@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دارنا | إدارة السكن</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#f4f6f8;
+  --card:#fff;
+  --dark:#172b3a;
+  --primary:#246b57;
+  --primary-light:#e6f2ed;
+  --gold:#d49b42;
+  --text:#243342;
+  --muted:#82909b;
+  --border:#e8edf0;
+  --red:#d85d5d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:'Cairo',Arial,sans-serif;
+}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+header{
+  background:var(--dark);color:white;padding:17px 4%;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{
+  width:43px;height:43px;border-radius:13px;
+  background:var(--primary);display:grid;place-items:center;font-size:23px
+}
+.brand h2{margin:0;font-size:21px}
+.brand small{color:#b9c7ce}
+.user-area{display:flex;align-items:center;gap:12px}
+.user-area span{color:#d5e1e5;font-size:13px}
+.logout{
+  background:#ffffff15;border:1px solid #ffffff40;
+  color:white;padding:8px 13px;border-radius:9px
+}
+.login{
+  min-height:100vh;display:grid;place-items:center;padding:20px
+}
+.login-box{
+  background:white;padding:35px;border-radius:22px;
+  width:100%;max-width:390px;text-align:center;
+  box-shadow:0 15px 50px #1d354010
+}
+.login-box .logo{font-size:48px}
+.login-box h1{color:var(--primary);margin:8px}
+input,select{
+  width:100%;padding:12px;border:1px solid var(--border);
+  border-radius:10px;background:white;margin:6px 0;
+  outline:none;color:var(--text)
+}
+input:focus,select:focus{border-color:var(--primary)}
+.primary{
+  background:var(--primary);color:white;border:0;
+  padding:12px 17px;border-radius:10px;font-weight:700
+}
+.primary:hover{opacity:.9}
+.secondary{
+  background:var(--primary-light);color:var(--primary);
+  border:0;padding:10px 14px;border-radius:9px;font-weight:700
+}
+.danger{background:#fff0f0;color:var(--red);border:0;padding:8px 10px;border-radius:8px}
+.container{max-width:1450px;margin:auto;padding:25px 4%}
+.welcome{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;flex-wrap:wrap;margin-bottom:22px
+}
+.welcome h1{font-size:25px;margin:0}
+.welcome p{color:var(--muted);margin:4px 0}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:15px;margin:20px 0
+}
+.stat,.panel{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:18px
+}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:25px;margin-top:7px}
+.stat-icon{font-size:22px;float:left}
+.panel{margin-bottom:18px}
+.panel-head{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px
+}
+.panel h3{margin:0;font-size:17px}
+.tabs{
+  display:flex;gap:8px;overflow-x:auto;margin:20px 0;
+  padding-bottom:5px
+}
+.tab{
+  border:1px solid var(--border);background:white;
+  border-radius:10px;padding:10px 17px;white-space:nowrap
+}
+.tab.active{background:var(--primary);color:white;border-color:var(--primary)}
+.page{display:none}
+.page.active{display:block}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:750px}
+th{
+  background:#f1f5f3;color:var(--dark);padding:13px;
+  font-size:13px;text-align:center
+}
+td{
+  border-bottom:1px solid var(--border);
+  padding:10px;text-align:center;vertical-align:middle
+}
+td:first-child{font-weight:700;text-align:right}
+.task-cell{
+  background:var(--primary-light);color:#245c4b;
+  border-radius:9px;padding:8px 6px;font-size:12px;
+  min-height:42px;display:grid;place-items:center
+}
+.task-cell.empty{background:#f6f7f8;color:#aab3b8}
+.task-cell button{
+  border:0;background:transparent;color:inherit;
+  font-size:12px;width:100%;padding:3px
+}
+.task-cell.done{text-decoration:line-through;opacity:.6}
+.form-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:10px;align-items:end
+}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
+.field button{width:100%}
+.list{list-style:none;padding:0;margin:0}
+.list li{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;padding:12px 0;border-bottom:1px solid var(--border)
+}
+.list li:last-child{border:0}
+.muted{color:var(--muted);font-size:12px}
+.badge{
+  display:inline-block;padding:5px 10px;border-radius:20px;
+  font-size:11px;background:#edf2ef;color:var(--primary)
+}
+.badge.unpaid{background:#fff0e8;color:#bb6b30}
+.badge.paid{background:#e5f4e9;color:#287348}
+.budget-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:13px
+}
+.budget-card{
+  padding:17px;border-radius:13px;background:#f6f8f7
+}
+.budget-card small{color:var(--muted)}
+.budget-card strong{display:block;font-size:22px;margin:7px 0}
+.notice{
+  background:#fff8e9;border:1px solid #f2e1b9;
+  color:#765522;padding:16px;border-radius:13px;
+  margin-bottom:18px
+}
+.notice strong{font-size:19px}
+.empty{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:800px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .budget-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .container{padding:17px 12px}
+  .welcome h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+
+<!-- تسجيل الدخول -->
+<div id="loginPage" class="login">
+  <div class="login-box">
+    <div class="logo">🏠</div>
+    <h1>دارنا</h1>
+    <p style="color:#82909b">نظام تنظيم السكن المشترك</p>
+    <input id="loginName" placeholder="اكتب اسمك هنا">
+    <button class="primary" style="width:100%;margin-top:10px" onclick="login()">دخول</button>
+  </div>
+</div>
+
+<!-- التطبيق -->
+<div id="app" class="hidden">
+<header>
+  <div class="brand">
+    <div class="brand-icon">🏠</div>
+    <div>
+      <h2>دارنا</h2>
+      <small>إدارة وتنظيم السكن</small>
+    </div>
+  </div>
+  <div class="user-area">
+    <span>المستخدم: <b id="userName"></b></span>
+    <button class="logout" onclick="logout()">خروج</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="welcome">
+    <div>
+      <h1>لوحة تنظيم السكن</h1>
+      <p>كل شيء منظم، وكل شخص يعرف مسؤوليته.</p>
+    </div>
+    <button class="secondary" onclick="notifyMe()">🔔 تفعيل التنبيهات</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="stat-icon">👥</span><small>عدد الشباب</small><strong id="membersCount">0</strong></div>
+    <div class="stat"><span class="stat-icon">📋</span><small>المهام المتبقية</small><strong id="tasksCount">0</strong></div>
+    <div class="stat"><span class="stat-icon">💰</span><small>المبلغ المحصل</small><strong id="paidTotal">0 د.ت</strong></div>
+    <div class="stat"><span class="stat-icon">⏳</span><small>المبلغ المتبقي</small><strong id="remainingTotal">0 د.ت</strong></div>
+  </div>
+
+  <div class="notice">
+    📅 موعد جمع الميزانية القادمة:
+    <br><strong id="nextDateDisplay">لم يتم تحديد الموعد</strong>
+    <div class="muted" id="nextAmountDisplay"></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="openPage('weekly',this)">📅 جدول الأسبوع</button>
+    <button class="tab" onclick="openPage('people',this)">👥 الشباب</button>
+    <button class="tab" onclick="openPage('budget',this)">💰 الميزانية</button>
+    <button class="tab" onclick="openPage('payments',this)">🧾 المساهمات</button>
+    <button class="tab" onclick="openPage('settings',this)">⚙️ الإعدادات</button>
+  </div>
+
+  <!-- جدول الأسبوع -->
+  <section id="weekly" class="page active">
+    <div class="panel">
+      <div class="panel-head">
+        <h3>جدول مهام الأسبوع</h3>
+        <span class="badge">السبت ← الجمعة</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead id="weekHead"></thead>
+          <tbody id="weekBody"></tbody>
+        </table>
+      </div>
+      <p class="muted">اضغط على خانة فارغة لإضافة مهمة، أو على مهمة موجودة لتعديلها أو حذفها.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-bottom:15px">➕ إضافة مهمة جديدة</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label>اسم الشاب</label>
+          <select id="taskPerson"></select>
+        </div>
+        <div class="field">
+          <label>اليوم</label>
+          <select id="taskDay"></select>
+        </div>
+        <div class="field">
+          <label>المهمة</label>
+          <input id="taskTitle" placeholder="مثال: تنظيف المطبخ">
+        </div>
+        <div class="field">
+          <label>وقت المهمة</label>
+          <input id="taskTime" type="time">
+        </div>
+        <div class="field">
+          <label>تفعيل التنبيه</label>
+          <select id="taskReminder">
+            <option value="yes">نعم</option>
+            <option value="no">لا</option>
+          </select>
+        </div>
+        <div class="field">
+          <label> </label>
+          <button class="primary" onclick="addTask()">إضافة إلى الجدول</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الشباب -->
+  <section id="people" class="page">
+    <div class="panel">
+      <h3>إضافة شاب جديد</h3>
+      <div class="form-grid" style="margin-top:12px">
+        <div class="field">
+          <label>الاسم</label>
+          <input id="personInput" placeholder="اسم الشاب">
+        </div>
+        <div class="field">
+          <label>الحصة الشهرية (د.ت)</label>
+          <input id="personShare" type="number" min="0" placeholder="مثلاً 100">
+        </div>
+        <div class="field">
+          <label> </label>
+          <button class="primary" onclick="addPerson()">إضافة الشاب</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>قائمة الشباب</h3>
+      <ul class="list" id="peopleList"></ul>
+    </div>
+  </section>
+
+  <!-- الميزانية -->
+  <section id="budget" class="page">
+    <div class="panel">
+      <h3>تحديد موعد جمع الميزانية</h3>
+      <div class="form-grid" style="margin-top:12px">
+        <div class="field">
+          <label>الموعد القادم</label>
+          <input type="date" id="collectionDate">
+        </div>
+        <div class="field">
+          <label>الحصة المطلوبة من كل شخص (د.ت)</label>
+          <input type="number" id="monthlyShare" min="0" placeholder="مثلاً 100">
+        </div>
+        <div class="field">
+          <label> </label>
+          <button class="primary" onclick="saveBudgetSettings()">حفظ الموعد والحصة</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-bottom:15px">ميزانية المصاريف حسب النوع</h3>
+      <div class="budget-grid" id="categoryCards"></div>
+    </div>
+
+    <div class="panel">
+      <h3>إضافة مصروف جديد</h3>
+      <div class="form-grid" style="margin-top:12px">
+        <div class="field">
+          <label>نوع المصروف</label>
+          <select id="expenseCategory">
+            <option value="الطعام">الطعام</option>
+            <option value="العاملة">العاملة</option>
+            <option value="النظافة">مواد النظافة</option>
+            <option value="الكهرباء والماء">الكهرباء والماء</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>التفاصيل</label>
+          <input id="expenseTitle" placeholder="مثلاً: شراء مواد غذائية">
+        </div>
+        <div class="field">
+          <label>المبلغ (د.ت)</label>
+          <input id="expenseAmount" type="number" min="0" placeholder="المبلغ">
+        </div>
+        <div class="field">
+          <label> </label>
+          <button class="primary" onclick="addExpense()">تسجيل المصروف</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>سجل المصاريف</h3>
+      <ul class="list" id="expenseList"></ul>
+    </div>
+  </section>
+
+  <!-- المساهمات -->
+  <section id="payments" class="page">
+    <div class="panel">
+      <h3>تسجيل دفع الحصة</h3>
+      <div class="form-grid" style="margin-top:12px">
+        <div class="field">
+          <label>اسم الشخص</label>
+          <select id="paymentPerson"></select>
+        </div>
+        <div class="field">
+          <label>المبلغ المدفوع (د.ت)</label>
+          <input id="paymentAmount" type="number" min="0" placeholder="المبلغ">
+        </div>
+        <div class="field">
+          <label> </label>
+          <button class="primary" onclick="addPayment()">تسجيل الدفع</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>حالة مساهمات الشباب</h3>
+      <ul class="list" id="paymentList"></ul>
+    </div>
+  </section>
+
+  <!-- الإعدادات -->
+  <section id="settings" class="page">
+    <div class="panel">
+      <h3>إعدادات البيانات</h3>
+      <p class="muted">يمكنك تنزيل نسخة احتياطية من بيانات هذا الجهاز.</p>
+      <button class="primary" onclick="exportData()">تنزيل نسخة احتياطية</button>
+      <button class="danger" onclick="resetData()">مسح جميع البيانات</button>
+    </div>
+  </section>
+</div>
+</div>
+
+<script>
+const DAYS = ["السبت","الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+const KEY = "darna_students_v2";
+
+let state = {
+  people: [],
+  tasks: [],
+  expenses: [],
+  payments: [],
+  collectionDate: "",
+  monthlyShare: 0
+};
+
+let currentUser = localStorage.getItem("darna_current_user") || "";
+
+function load() {
+  try {
+    const saved = localStorage.getItem(KEY);
+    if(saved) state = {...state,...JSON.parse(saved)};
+  } catch(e) { console.error(e); }
+}
+function save() {
+  localStorage.setItem(KEY,JSON.stringify(state));
+}
+function login() {
+  const name = document.getElementById("loginName").value.trim();
+  if(!name) return alert("يرجى كتابة الاسم.");
+  currentUser = name;
+  localStorage.setItem("darna_current_user",name);
+  if(!state.people.includes(name)) state.people.push(name);
+  save();
+  showApp();
+}
+function logout() {
+  localStorage.removeItem("darna_current_user");
+  currentUser = "";
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("loginPage").classList.remove("hidden");
+}
+function showApp() {
+  document.getElementById("loginPage").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("userName").textContent = currentUser;
+  render();
+}
+function openPage(id,btn) {
+  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  btn.classList.add("active");
+}
+function refreshSelects() {
+  ["taskPerson","paymentPerson"].forEach(id=>{
+    const s=document.getElementById(id);
+    const old=s.value;
+    s.innerHTML="";
+    state.people.forEach(name=>{
+      const o=document.createElement("option");
+      o.value=name;o.textContent=name;s.appendChild(o);
+    });
+    if(state.people.includes(old)) s.value=old;
+  });
+  const day=document.getElementById("taskDay");
+  day.innerHTML="";
+  DAYS.forEach(d=>{
+    const o=document.createElement("option");
+    o.value=d;o.textContent=d;day.appendChild(o);
+  });
+}
+function addPerson() {
+  const name=document.getElementById("personInput").value.trim();
+  const share=Number(document.getElementById("personShare").value)||0;
+  if(!name) return alert("اكتب اسم الشاب.");
+  if(state.people.includes(name)) return alert("هذا الاسم موجود بالفعل.");
+  state.people.push(name);
+  if(share>0) state.monthlyShare=share;
+  document.getElementById("personInput").value="";
+  document.getElementById("personShare").value="";
+  save();render();
+}
+function addTask() {
+  const person=document.getElementById("taskPerson").value;
+  const day=document.getElementById("taskDay").value;
+  const title=document.getElementById("taskTitle").value.trim();
+  const time=document.getElementById("taskTime").value;
+  const reminder=document.getElementById("taskReminder").value==="yes";
+  if(!person) return alert("أضف الشباب أولاً.");
+  if(!title) return alert("اكتب المهمة.");
+  state.tasks.push({
+    id:Date.now(),person,day,title,time,reminder,done:false
+  });
+  document.getElementById("taskTitle").value="";
+  document.getElementById("taskTime").value="";
+  save();render();
+}
+function removeTask(id) {
+  if(confirm("هل تريد حذف هذه المهمة؟")) {
+    state.tasks=state.tasks.filter(t=>t.id!==id);
+    save();render();
+  }
+}
+function toggleTask(id) {
+  const t=state.tasks.find(x=>x.id===id);
+  if(t) t.done=!t.done;
+  save();render();
+}
+function addExpense() {
+  const category=document.getElementById("expenseCategory").value;
+  const title=document.getElementById("expenseTitle").value.trim();
+  const amount=Number(document.getElementById("expenseAmount").value);
+  if(!title||!Number.isFinite(amount)||amount<=0)
+    return alert("تحقق من التفاصيل والمبلغ.");
+  state.expenses.unshift({
+    id:Date.now(),category,title,amount,by:currentUser,
+    date:new Date().toLocaleDateString("ar-TN")
+  });
+  document.getElementById("expenseTitle").value="";
+  document.getElementById("expenseAmount").value="";
+  save();render();
+}
+function removeExpense(id) {
+  if(confirm("حذف هذا المصروف؟")) {
+    state.expenses=state.expenses.filter(x=>x.id!==id);
+    save();render();
+  }
+}
+function addPayment() {
+  const person=document.getElementById("paymentPerson").value;
+  const amount=Number(document.getElementById("paymentAmount").value);
+  if(!person||!Number.isFinite(amount)||amount<=0)
+    return alert("اختر الشخص وأدخل مبلغاً صحيحاً.");
+  state.payments.unshift({
+    id:Date.now(),person,amount,by:currentUser,
+    date:new Date().toLocaleDateString("ar-TN")
+  });
+  document.getElementById("paymentAmount").value="";
+  save();render();
+}
+function removePayment(id) {
+  if(confirm("حذف تسجيل هذه الدفعة؟")) {
+    state.payments=state.payments.filter(x=>x.id!==id);
+    save();render();
+  }
+}
+function saveBudgetSettings() {
+  state.collectionDate=document.getElementById("collectionDate").value;
+  state.monthlyShare=Number(document.getElementById("monthlyShare").value)||0;
+  save();render();
+  alert("تم حفظ إعدادات الميزانية.");
+}
+function money(n) {
+  return Number(n||0).toLocaleString("ar-TN",{maximumFractionDigits:2})+" د.ت";
+}
+function addLine(list,text,detail,buttonText,action) {
+  const li=document.createElement("li");
+  const left=document.createElement("div");
+  const title=document.createElement("strong");
+  title.textContent=text;
+  const sub=document.createElement("div");
+  sub.className="muted";sub.textContent=detail||"";
+  left.append(title,sub);
+  li.append(left);
+  if(buttonText) {
+    const b=document.createElement("button");
+    b.className="danger";b.textContent=buttonText;b.onclick=action;
+    li.append(b);
+  }
+  list.append(li);
+}
+function renderWeek() {
+  const head=document.getElementById("weekHead");
+  head.innerHTML="<tr><th>الشاب</th>"+DAYS.map(d=>"<th>"+d+"</th>").join("")+"</tr>";
+  const body=document.getElementById("weekBody");
+  body.innerHTML="";
+  if(!state.people.length) {
+    body.innerHTML='<tr><td colspan="8" class="empty">أضف أسماء الشباب لعرض الجدول.</td></tr>';
+    return;
+  }
+  state.people.forEach(person=>{
+    const tr=document.createElement("tr");
+    const name=document.createElement("td");name.textContent=person;tr.append(name);
+    DAYS.forEach(day=>{
+      const td=document.createElement("td");
+      const tasks=state.tasks.filter(t=>t.person===person&&t.day===day);
+      if(!tasks.length) {
+        const empty=document.createElement("div");
+        empty.className="task-cell empty";empty.textContent="—";
+        td.append(empty);
+      } else {
+        tasks.forEach(task=>{
+          const box=document.createElement("div");
+          box.className="task-cell"+(task.done?" done":"");
+          const btn=document.createElement("button");
+          btn.textContent=(task.done?"✓ ":"")+task.title+(task.time?" · "+task.time:"");
+          btn.title="اضغط لتغيير حالة المهمة";
+          btn.onclick=()=>toggleTask(task.id);
+          box.append(btn);
+          const del=document.createElement("button");
+          del.textContent="حذف";del.onclick=()=>removeTask(task.id);
+          box.append(del);
+          td.append(box);
+        });
+      }
+      tr.append(td);
+    });
+    body.append(tr);
+  });
+}
+function render() {
+  refreshSelects();
+  renderWeek();
+
+  document.getElementById("membersCount").textContent=state.people.length;
+  document.getElementById("tasksCount").textContent=state.tasks.filter(t=>!t.done).length;
+
+  const paid=state.payments.reduce((s,x)=>s+x.amount,0);
+  const expected=state.monthlyShare*state.people.length;
+  document.getElementById("paidTotal").textContent=money(paid);
+  document.getElementById("remainingTotal").textContent=money(Math.max(0,expected-paid));
+
+  document.getElementById("nextDateDisplay").textContent=
+    state.collectionDate?new Date(state.collectionDate+"T12:00:00").toLocaleDateString("ar-TN",{weekday:"long",year:"numeric",month:"long",day:"numeric"}):"لم يتم تحديد الموعد";
+  document.getElementById("nextAmountDisplay").textContent=
+    state.monthlyShare?"الحصة المحددة لكل شخص: "+money(state.monthlyShare):"لم يتم تحديد الحصة الشهرية.";
+
+  document.getElementById("collectionDate").value=state.collectionDate||"";
+  document.getElementById("monthlyShare").value=state.monthlyShare||"";
+
+  const categories=["الطعام","العاملة","النظافة","الكهرباء والماء","أخرى"];
+  const cards=document.getElementById("categoryCards");
+  cards.innerHTML="";
+  categories.forEach(cat=>{
+    const total=state.expenses.filter(x=>x.category===cat).reduce((s,x)=>s+x.amount,0);
+    const div=document.createElement("div");
+    div.className="budget-card";
+    const small=document.createElement("small");small.textContent="ميزانية "+cat;
+    const strong=document.createElement("strong");strong.textContent=money(total);
+    const count=document.createElement("div");count.className="muted";
+    count.textContent=state.expenses.filter(x=>x.category===cat).length+" عملية مسجلة";
+    div.append(small,strong,count);cards.append(div);
+  });
+
+  const peopleList=document.getElementById("peopleList");
+  peopleList.innerHTML="";
+  state.people.forEach(name=>{
+    const li=document.createElement("li");
+    const span=document.createElement("span");span.textContent=name;
+    const b=document.createElement("button");b.className="danger";b.textContent="حذف";
+    b.onclick=()=>{
+      if(!confirm("حذف "+name+"؟"))return;
+      state.people=state.people.filter(x=>x!==name);
+      save();render();
+    };
+    li.append(span,b);peopleList.append(li);
+  });
+  if(!state.people.length) peopleList.innerHTML='<li class="empty">لا يوجد شباب مسجلون.</li>';
+
+  const expenses=document.getElementById("expenseList");
+  expenses.innerHTML="";
+  state.expenses.forEach(x=>addLine(expenses,x.title+" — "+money(x.amount),
+    x.category+" · أضافه "+x.by+" · "+x.date,"حذف",()=>removeExpense(x.id)));
+  if(!state.expenses.length) expenses.innerHTML='<li class="empty">لا توجد مصاريف مسجلة.</li>';
+
+  const payments=document.getElementById("paymentList");
+  payments.innerHTML="";
+  state.people.forEach(person=>{
+    const total=state.payments.filter(x=>x.person===person).reduce((s,x)=>s+x.amount,0);
+    const li=document.createElement("li");
+    const left=document.createElement("div");
+    const title=document.createElement("strong");title.textContent=person;
+    const sub=document.createElement("div");sub.className="muted";
+    sub.textContent="المبلغ المدفوع: "+money(total)+" · الحصة: "+money(state.monthlyShare);
+    const badge=document.createElement("span");
+    badge.className="badge "+(total>=state.monthlyShare&&state.monthlyShare>0?"paid":"unpaid");
+    badge.textContent=state.monthlyShare===0?"لم تحدد الحصة":total>=state.monthlyShare?"دفع حصته":"لم يكمل حصته";
+    left.append(title,sub);
+    li.append(left,badge);
+    payments.append(li);
+  });
+  if(!state.people.length) payments.innerHTML='<li class="empty">أضف الشباب أولاً.</li>';
+}
+async function notifyMe() {
+  if(!("Notification" in window)) return alert("المتصفح لا يدعم التنبيهات.");
+  const permission=await Notification.requestPermission();
+  if(permission==="granted") {
+    new Notification("دارنا",{body:"تم تفعيل التنبيهات. افتح الموقع لمتابعة مهام السكن."});
+    alert("تم السماح بالتنبيهات.");
+  } else alert("لم يتم السماح بالتنبيهات من المتصفح.");
+}
+function exportData() {
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download="darna-backup.json";a.click();
+  URL.revokeObjectURL(url);
+}
+function resetData() {
+  if(!confirm("هل أنت متأكد من مسح جميع البيانات؟"))return;
+  state={people:[],tasks:[],expenses:[],payments:[],collectionDate:"",monthlyShare:0};
+  save();render();
+}
+load();
+if(currentUser) showApp();
+</script>
+</body>
+</html>
